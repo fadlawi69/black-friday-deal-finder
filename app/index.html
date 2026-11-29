@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DealVerdict — Real Black Friday deals, honestly graded</title>
+<meta name="description" content="A hand-checked Black Friday deal finder. Every deal links to its store, shows the sale and usual price, and carries an honest verdict on whether the discount is real.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="brand">
+    <span class="brand-mark">DV</span>
+    <span class="brand-name">Deal<em>Verdict</em></span>
+  </div>
+  <span class="checked-chip">Prices checked Fri 29 Nov 2026</span>
+</header>
+
+<section class="hero">
+  <h1>Real Black Friday deals,<br>honestly graded.</h1>
+  <p class="lede">Every deal here was found and price-checked by hand: the store, the product page, the sale
+  price and the usual price. Each one carries a verdict — because a big percentage off a padded
+  “usual” price is not a deal, and this finder says so.</p>
+  <div class="stats" id="stats"></div>
+</section>
+
+<section class="legend" aria-label="How verdicts work">
+  <div class="legend-item"><span class="verdict v-true-low">True low</span><p>At or near the lowest price the product has ever sold for.</p></div>
+  <div class="legend-item"><span class="verdict v-strong">Strong price</span><p>A genuinely good price, well under the usual selling price.</p></div>
+  <div class="legend-item"><span class="verdict v-routine">Routine sale</span><p>A normal sale price that comes back around regularly.</p></div>
+  <div class="legend-item"><span class="verdict v-inflated">Inflated anchor</span><p>The “usual” price is padded, so the real saving is smaller than the headline.</p></div>
+</section>
+
+<section class="controls" aria-label="Search and filters">
+  <label class="search">
+    <span class="sr-only">Search deals</span>
+    <input id="q" type="search" placeholder="Search products, stores, categories…" autocomplete="off">
+  </label>
+  <label>Category
+    <select id="category"></select>
+  </label>
+  <label>Store
+    <select id="store"></select>
+  </label>
+  <label>Verdict
+    <select id="verdict">
+      <option value="all">Any verdict</option>
+      <option value="true-low">True low</option>
+      <option value="strong">Strong price</option>
+      <option value="routine">Routine sale</option>
+      <option value="inflated">Inflated anchor</option>
+    </select>
+  </label>
+  <label>Min. discount
+    <select id="min-discount">
+      <option value="0">Any discount</option>
+      <option value="20">20% off or more</option>
+      <option value="30">30% off or more</option>
+      <option value="40">40% off or more</option>
+      <option value="50">50% off or more</option>
+    </select>
+  </label>
+  <label>Sort by
+    <select id="sort">
+      <option value="score">Deal Score</option>
+      <option value="discount">Biggest discount</option>
+      <option value="price">Lowest price</option>
+      <option value="savings">Biggest saving ($)</option>
+    </select>
+  </label>
+  <button id="reset" type="button">Reset</button>
+  <p class="count" id="count" role="status"></p>
+</section>
+
+<main>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>No deals match that combination. Try widening the filters — or reset them to see everything checked today.</p>
+</main>
+
+<footer>
+  <h2>How this finder works</h2>
+  <p>Deals were gathered from store product pages and named deal trackers on 29 Nov 2026, during Black Friday
+  weekend. A deal only appears here with a link to the product at its store, the sale price and usual price read
+  there, and the source it was read at printed on its card. The discount percentage on every card is computed
+  from those two prices, never copied from a headline.</p>
+  <p><strong>Deal Score</strong> (0–100) blends the verdict grade (up to 40 points), the discount percentage
+  (up to 40) and the dollars saved (up to 20), so a real saving on a fairly priced product outranks a giant
+  percentage off an anchor price nobody paid. Where the same product sells at several stores, the card says so.</p>
+  <p class="fineprint">Prices move fast on Black Friday weekend and can change or sell out after the check time
+  printed on each card — the store page is the final word. DealVerdict lists deals for comparison; it does not
+  sell anything.</p>
+</footer>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
